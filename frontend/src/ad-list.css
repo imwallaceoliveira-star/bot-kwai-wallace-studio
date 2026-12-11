@@ -1,0 +1,54 @@
+.ad-view-switch{display:flex;align-items:center;gap:6px;padding:6px;border:1px solid #e6e9ef;border-radius:13px;background:#fff;width:max-content;max-width:100%}
+.ad-view-switch button{display:flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;border-radius:9px;color:#697486;font-size:12px;font-weight:650}
+.ad-view-switch button.active{background:#fff2d5;color:#865300;box-shadow:inset 0 0 0 1px #f4dda9}
+.ad-view-switch>span{padding:0 10px;color:#8a94a2;font-size:11px}
+.ad-list-layout{display:grid;grid-template-columns:minmax(350px,430px) minmax(0,1fr);gap:18px;align-items:start}
+.ad-list-controls,.ad-list-results{display:grid;gap:16px;min-width:0}
+.ad-list-bulk-label{display:grid;gap:6px;margin-top:16px;color:#657080;font-size:11px;font-weight:650}
+.ad-list-bulk-label textarea{width:100%;min-height:90px;resize:vertical;border:1px solid #dfe5ee;border-radius:9px;padding:10px;background:#fff;color:#252a32;font:12px/1.5 Inter,Arial,sans-serif}
+.ad-list-add-links{margin-top:9px}
+.ad-list-capture{margin-top:0}
+.ad-list-settings .ad-full-label{margin-bottom:12px}
+.ad-price-rules{margin-top:15px;border:1px solid #e7eaf0;border-radius:11px;background:#fafbfc;padding:10px 11px}
+.ad-price-rules summary{display:flex;align-items:center;gap:7px;cursor:pointer;color:#515d6d;font-size:11px;font-weight:700;list-style:none}
+.ad-price-rules summary::-webkit-details-marker{display:none}
+.ad-price-rules summary svg{color:#d99617}
+.ad-price-rules summary span{margin-left:auto;color:#a06a0b;font-size:10px}
+.ad-price-rules>p,.ad-price-rules-note{display:block;margin:9px 0;color:#7d8795;font-size:10px;line-height:1.45}
+.ad-price-rule-list{display:grid;gap:5px;max-height:280px;overflow:auto}
+.ad-price-rule{display:grid;grid-template-columns:minmax(90px,1fr) minmax(95px,.8fr) minmax(105px,.8fr);align-items:center;gap:8px;padding:6px 7px;border:1px solid #e9ecf1;border-radius:8px;background:#fff;color:#4e5968;font-size:10px}
+.ad-price-rule>span{font-weight:650;white-space:nowrap}
+.ad-price-rule label{display:flex;align-items:center;gap:4px;color:#8b6a2c;font-size:9px}
+.ad-price-rule input{width:100%;min-width:0;height:29px;border:1px solid #e0e5ec;border-radius:6px;padding:0 6px;background:#fff;color:#303743;font-size:11px}
+.ad-price-rule small{color:#89919e;font-size:9px}
+.ad-price-warning{margin:7px 0;padding:8px;border:1px solid #f0d1c7;border-radius:8px;background:#fff5f1;color:#a14d36;font-size:10px;line-height:1.4}
+.ad-list-table-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ad-list-table-head .ad-panel-heading{margin-bottom:0}
+.ad-list-table-head>label{display:grid;gap:5px;min-width:170px;color:#657080;font-size:10px;font-weight:650}
+.ad-list-table-head select{height:34px;border:1px solid #dfe5ee;border-radius:8px;padding:0 9px;background:#fff;color:#3b4350;font-size:11px}
+.ad-list-table-scroll{width:100%;overflow-x:auto;border:1px solid #e6e9ef;border-radius:11px}
+.ad-list-table{width:100%;min-width:660px;border-collapse:collapse;background:#fff;text-align:left}
+.ad-list-table th{padding:10px 12px;background:#f7f8fa;color:#7c8796;font-size:10px;font-weight:700;letter-spacing:.03em}
+.ad-list-table td{padding:10px 12px;border-top:1px solid #edf0f4;vertical-align:middle}
+.ad-list-profile{display:flex;align-items:center;gap:9px;min-width:180px}
+.ad-list-profile-index{width:25px;height:25px;display:grid;place-items:center;flex:none;border-radius:7px;background:#fff1d2;color:#945f00;font-size:10px;font-weight:750}
+.ad-list-profile strong,.ad-list-profile a{display:flex;align-items:center;gap:4px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-list-profile strong{color:#313844;font-size:12px}
+.ad-list-profile a,.ad-list-profile small{margin-top:3px;color:#778392;font-size:10px;text-decoration:none}
+.ad-list-profile a:hover{color:#9a6500;text-decoration:underline}
+.ad-list-metric{display:grid;grid-template-columns:minmax(90px,130px) auto;align-items:center;gap:6px;color:#8a94a2;font-size:10px}
+.ad-list-metric input{width:100%;height:34px;border:1px solid #dfe5ee;border-radius:8px;padding:0 9px;color:#2e3440;font-size:12px}
+.ad-list-price-field{display:grid;grid-template-columns:minmax(100px,145px) auto;align-items:center;gap:4px 8px}
+.ad-list-price-field>label{display:flex;align-items:center;gap:5px;color:#a16c12;font-size:10px;font-weight:750}
+.ad-list-price-field input{width:100%;height:34px;min-width:0;border:1px solid #dfe5ee;border-radius:8px;padding:0 8px;color:#303743;font-size:12px}
+.ad-list-price-field>small{grid-column:1/-1;font-size:9px;color:#16804d}
+.ad-list-price-field>small.manual{color:#687486}
+.ad-list-price-field>button{grid-column:1/-1;justify-self:start;color:#9a6500;font-size:10px;text-decoration:underline}
+.ad-list-remove{width:31px;height:31px;display:grid;place-items:center;border:1px solid #f0dddd;border-radius:8px;color:#b34848}
+.ad-list-remove:hover{background:#fff3f3}
+.ad-list-output{display:grid;gap:10px}
+.ad-list-output h2{font-size:15px}
+.ad-list-output .ad-copy-output{min-height:190px;max-height:420px}
+@media(max-width:1120px){.ad-list-layout{grid-template-columns:minmax(300px,.8fr) minmax(0,1.2fr)}}
+@media(max-width:850px){.ad-list-layout{grid-template-columns:1fr}.ad-list-controls{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.ad-list-controls>.ad-panel:first-child{grid-column:1/-1}.ad-list-controls>.ad-panel:last-child{grid-column:1/-1}}
+@media(max-width:600px){.ad-view-switch{width:100%;display:grid;grid-template-columns:1fr 1fr}.ad-view-switch button{justify-content:center}.ad-view-switch>span{grid-column:1/-1;padding:4px 6px 2px;text-align:center}.ad-list-controls{grid-template-columns:1fr}.ad-list-controls>.ad-panel:first-child,.ad-list-controls>.ad-panel:last-child{grid-column:auto}.ad-list-table-head{flex-direction:column}.ad-list-table-head>label{width:100%}.ad-list-output .ad-copy-head{align-items:stretch;flex-direction:column}.ad-list-output .ad-copy-head .button{width:100%;justify-content:center}.ad-list-price-field{min-width:130px}.ad-list-metric{min-width:135px}}

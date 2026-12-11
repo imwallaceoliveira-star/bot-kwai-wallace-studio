@@ -1,0 +1,13 @@
+.batch-edit-options{border:1px solid #dbe5f2;border-radius:14px;background:#f8fbff;padding:14px 16px;margin:12px 0;color:#20304a;min-width:0}
+.batch-edit-options legend{font-size:14px;font-weight:800;padding:0 5px}
+.batch-edit-options-intro{margin:2px 0 11px;color:#66758e;font-size:12px;line-height:1.45}
+.batch-edit-options-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.batch-edit-options-grid label{display:flex;gap:9px;align-items:flex-start;border:1px solid #e0e9f4;background:#fff;border-radius:10px;padding:10px;cursor:pointer}
+.batch-edit-options-grid label:has(input:checked){border-color:#4e8ff7;background:#f1f7ff}
+.batch-edit-options-grid input{margin-top:2px;accent-color:#2477ed}
+.batch-edit-options-grid span{display:grid;gap:3px}
+.batch-edit-options-grid strong{font-size:12px;line-height:1.25}
+.batch-edit-options-grid small,.batch-edit-options-note{font-size:11px;line-height:1.35;color:#718099}
+.batch-edit-options-note{display:block;margin-top:10px}
+.batch-edit-options.compact{margin:8px 0;padding:11px 12px}
+@media (max-width:760px){.batch-edit-options-grid{grid-template-columns:1fr}}

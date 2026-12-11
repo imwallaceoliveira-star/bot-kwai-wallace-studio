@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Wallace Studio · TikTok Collector",
+  "description": "Selecione vídeos públicos visíveis no TikTok e envie-os ao Wallace Studio local.",
+  "version": "1.0.0",
+  "permissions": ["tabs"],
+  "host_permissions": [
+    "https://www.tiktok.com/*",
+    "https://tiktok.com/*",
+    "http://127.0.0.1:8765/*",
+    "http://localhost:8765/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Wallace TikTok Collector", "default_popup": "popup.html" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.tiktok.com/*", "https://tiktok.com/*"],
+      "js": ["collector.js"],
+      "css": ["collector.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["http://127.0.0.1:8765/*", "http://localhost:8765/*"],
+      "js": ["studio-bridge.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

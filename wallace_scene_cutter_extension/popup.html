@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wallace Studio · MP4 direto</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header><span class="mark">W</span><div><strong>Enviar MP4 ao Studio</strong><small>Cortador Inteligente</small></div></header>
+    <p class="intro">Localiza arquivos MP4 diretos na página atual. A extensão não procura segmentos de streaming.</p>
+    <button id="detect" class="secondary">Procurar MP4 direto nesta página</button>
+    <label class="field-label" for="source">Arquivo encontrado</label>
+    <select id="source" disabled><option value="">Clique em procurar</option></select>
+    <div id="source-info" class="source-info">HLS, DASH, blob e links que exigem login não são aceitos.</div>
+    <label class="field-label" for="instance">Instância de destino</label>
+    <select id="instance"><option value="8765">Wallace Studio · 8765 (produção)</option><option value="8766">Wallace Studio · 8766 (teste)</option></select>
+    <button id="send" class="primary" disabled>Baixar e abrir no Cortador</button>
+    <div id="status" class="status" role="status">Escolha uma página com um MP4 direto e público.</div>
+    <aside>Use somente vídeos que você tem autorização para baixar. A página precisa oferecer um arquivo .mp4 acessível sem login. O arquivo é salvo em <b>Downloads\Wallace Studio Imports</b>.</aside>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

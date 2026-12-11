@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Wallace Studio · Métricas do Instagram",
+  "version": "1.1.2",
+  "description": "Lê métricas públicas de perfis e visualizações de Reels pelo navegador e salva histórico no Wallace Studio local.",
+  "permissions": ["tabs", "storage"],
+  "host_permissions": [
+    "https://www.instagram.com/*",
+    "http://127.0.0.1:8765/*",
+    "http://localhost:8765/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["http://127.0.0.1:8765/*", "http://localhost:8765/*"],
+      "js": ["studio-bridge.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["metrics-parser.js", "instagram-reader.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+.profile-manager{background:white;border:1px solid #e7eaf0;border-radius:14px;padding:20px;display:grid;gap:16px}.profile-manager-tools{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.profile-manager-tools>input{flex:1;min-width:190px;padding:12px;border:1px solid #dce1e8;border-radius:9px;font:inherit}.profile-manager-tools label{font-size:12px;display:flex;gap:8px;align-items:center}.profile-manager .panel-actions{justify-content:flex-start;flex-wrap:wrap;gap:10px}.profile-manager small{color:#856326;font-size:12px}.profile-manager .profile-delete{color:#b03737}.profile-manager button{transition:background .15s,box-shadow .15s}.profile-manager button:focus-visible{outline:2px solid #c98b23;outline-offset:3px}
+
+/* Wallace v5 — perfis */
+.profile-manager{
+  background:var(--surface);border:1px solid var(--line-soft);
+  border-radius:16px;box-shadow:var(--shadow-card);
+}
+.profile-manager-tools>input{
+  border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);
+}
+.profile-manager-tools>input:focus{
+  border-color:rgba(232,150,12,.65);box-shadow:0 0 0 3px rgba(232,150,12,.16)
+}
+.profile-manager small{color:var(--ink-3)}
+.profile-manager .profile-delete{color:var(--red)}
+@media(max-width:760px){
+ .profile-manager{padding:14px}
+ .profile-manager-tools{display:grid;grid-template-columns:1fr;gap:10px}
+ .profile-manager-tools>input{min-width:0;width:100%}
+ .profile-manager .panel-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .profile-manager .panel-actions .button{width:100%}
+}
+@media(max-width:480px){
+ .profile-manager .panel-actions{grid-template-columns:1fr}
+}

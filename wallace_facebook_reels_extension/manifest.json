@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Wallace Studio · Facebook Reels Collector",
+  "description": "Selecione manualmente Reels de páginas do Facebook e envie os links ao Wallace Studio local.",
+  "version": "1.1.0",
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.facebook.com/*",
+    "https://web.facebook.com/*",
+    "https://m.facebook.com/*",
+    "http://127.0.0.1:8765/*",
+    "http://localhost:8765/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Wallace Facebook Collector",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.facebook.com/*",
+        "https://web.facebook.com/*",
+        "https://m.facebook.com/*"
+      ],
+      "js": [
+        "views-parser.js",
+        "collector.js"
+      ],
+      "css": [
+        "collector.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "http://127.0.0.1:8765/*",
+        "http://localhost:8765/*"
+      ],
+      "js": [
+        "studio-bridge.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

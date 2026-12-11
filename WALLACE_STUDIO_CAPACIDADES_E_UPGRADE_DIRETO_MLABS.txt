@@ -1,0 +1,437 @@
+WALLACE STUDIO — INVENTÁRIO ATUAL E UPGRADE “CESTA DIRETA → MLABS”
+=====================================================================
+
+Documento de handoff para desenvolvimento.
+Data: 05/12/2026
+Projeto: Wallace Studio local
+Instância principal conhecida: 127.0.0.1:8765
+
+OBJETIVO DESTE DOCUMENTO
+------------------------
+Registrar, em linguagem operacional, o que o Wallace Studio já faz e definir
+o upgrade solicitado: permitir selecionar vídeos no Explorar/cesta e enviá-los
+para a publicação/agendamento da mLabs sem passar pela edição e pela
+renderização do template. O fluxo antigo continua disponível e inalterado.
+
+REGRA PRINCIPAL DO UPGRADE
+--------------------------
+O usuário deve escolher explicitamente entre:
+
+1. Fluxo completo: baixar → editar → renderizar → revisar → mLabs.
+2. Cesta direta: baixar/usar o MP4 original → revisar metadados → mLabs.
+
+“Cesta direta” não aplica identidade visual, headline, recorte, marca-d’água,
+subtítulo ou qualquer filtro do Editor. Ela pula somente edição/renderização.
+Se o vídeo ainda não estiver no computador, o Studio baixa primeiro. O envio
+para a mLabs só começa depois que o arquivo original estiver íntegro.
+
+ARQUITETURA ATUAL
+------------------
+
+- Frontend: React + TypeScript + Vite em frontend/src e frontend/dist.
+- Backend local: Python + Flask em wallace_web.py, iniciado por desktop.py.
+- Endereço normal: 127.0.0.1:8765.
+- Mídia: FFmpeg/ffprobe local para edição, cortes e renderização.
+- Persistência: SQLite, JSON e pastas locais (studio_editor, studio_mlabs,
+  studio_podcast, downloads e arquivos de configuração).
+- Navegador: Chrome/Edge local para a automação visual da mLabs, com sessão
+  persistente por perfil quando disponível.
+- Extensões: coletores/leitores para Instagram, Facebook Reels, TikTok e
+  ferramentas auxiliares, carregadas separadamente em modo desenvolvedor.
+- Testes: tests_wallace.
+- O Studio é local; não é SaaS multiusuário e não deve expor a porta pública.
+
+TELAS E CAPACIDADES DO STUDIO
+-----------------------------
+
+1. VISÃO GERAL
+   - Resumo da operação, contas, agenda e tarefas.
+   - Indicadores de Reels sem confirmação, lotes terminando e pendências.
+   - Atalhos para abrir agenda, preparar reposição e corrigir acesso mLabs.
+   - Estado de downloads, edição, renderização, revisão e publicação.
+   - Pausar/retomar tarefas globais.
+   - Atualizar o estado do Studio.
+   - Reiniciar o backend (ação de manutenção; pode interromper lotes e deve
+     ser usada somente com a fila em ponto seguro).
+
+2. CALENDÁRIO
+   - Consulta de datas e horários previstos para perfis.
+   - Identificação de perfis sem Reel em determinada data.
+   - Filtros de agenda, produção e conferência.
+   - Atalhos para buscar vídeos e preparar reposição.
+   - Planejamento para os próximos dias livres.
+   - Organização de perfis arquivados/inativos conforme o estado mLabs.
+
+3. EXPLORAR
+   - Busca pública por palavra-chave, perfil ou canal.
+   - Fontes integradas: Kwai e Dailymotion; outras fontes podem chegar por
+     extensões/importações quando habilitadas.
+   - Abas de busca independentes: termo, modo, rede, filtros e seleção ficam
+     separados por aba.
+   - Ordenação por visualizações, data, curtidas e duração.
+   - Filtro de texto, data, duração e visualizações mínimas.
+   - Paginação e carregamento de mais resultados.
+   - Coleção acumulativa por aba.
+   - Limite configurável da coleção (20 por padrão; opções 50, 100 e 200).
+   - Botão para limpar somente os vídeos da coleção e manter o histórico.
+   - Selecionar todos os exibidos, primeiros 5/10 e limpar seleção.
+   - Visualização de capa, duração, views, curtidas e autor.
+   - Prévia ao passar o mouse quando a mídia está disponível.
+   - Exportação CSV dos metadados filtrados.
+   - Histórico local de palavras-chave.
+   - Envio da seleção para cesta, download, editor, automação e publicação.
+   - Seleção em lote de várias abas e separação por perfil/cesta.
+   - Busca/produção de vários perfis, respeitando a fila e o limite de buscas.
+
+4. CESTAS / ORGANIZAÇÃO DE SELEÇÃO
+   - Guardar vídeos selecionados por perfil/destino.
+   - Separar seleções de diferentes perfis.
+   - Revisar a quantidade antes de baixar ou preparar.
+   - Associar opções de edição ao lote quando o fluxo completo for escolhido.
+   - Deve receber o novo modo “Direto mLabs” descrito na seção de upgrade.
+
+5. DOWNLOADS
+   - Escolha da pasta principal e subpasta por nicho ou @perfil.
+   - Fila de lotes e indicação de lotes aguardando/ativos.
+   - Downloads paralelos dentro do limite configurado.
+   - Arquivo temporário durante a transferência.
+   - Validação de MP4/arquivo íntegro.
+   - Deduplicação de arquivo já completo na mesma pasta.
+   - Histórico de downloads concluídos.
+   - Retry de falhas quando o arquivo pode ser baixado novamente.
+   - Abertura da pasta de destino.
+   - Integração com o Editor e com a cesta direta.
+
+6. LEGENDAS EM LOTE
+   - Organização e aplicação de legendas/captions em vários itens.
+   - Preparação de textos para publicação.
+   - Revisão antes de enviar à mLabs.
+   - Deve permanecer opcional no modo direto; o vídeo não é renderizado só
+     para inserir legenda. A legenda pode ser enviada como campo de texto da
+     publicação quando a mLabs aceitar esse campo.
+
+7. CORTADOR INTELIGENTE
+   - Análise local de mudanças visuais com OpenCV/histogramas/hash perceptual.
+   - Sugestão de trechos curtos.
+   - Definição manual de início e fim.
+   - Prévia do trecho.
+   - Confirmação ou descarte de cada corte.
+   - Adição dos trechos ao lote do Editor.
+   - Não interpreta fala, intenção ou potencial viral.
+   - Continua pertencendo somente ao fluxo completo; a cesta direta usa o
+     MP4 original sem gerar um novo trecho.
+
+8. CONTAS / IDENTIDADES
+   - Cadastro de perfis, nome, @, foto e identidade visual.
+   - Fundo, cores, logo, marca-d’água, selo verificado e elementos visuais.
+   - Arte PNG importada do Canva.
+   - Templates reutilizáveis por perfil.
+   - Headlines por perfil e contador de uso.
+   - Ajustes de tipografia, tamanho, negrito, alinhamento e área segura.
+   - Estado de acesso mLabs: ativo, expirado, não conferido ou atenção.
+   - Arquivar/desarquivar perfis inativos/expirados.
+   - Separação entre perfis ativos de produção e perfis arquivados.
+
+9. EDIÇÃO DE VÍDEO / EDITOR DE REELS
+   - Seleção de arquivos locais ou downloads do lote.
+   - Recorte e enquadramento vertical 1080x1920.
+   - Ajuste de bordas, zoom, posição horizontal e vertical.
+   - Aplicação de template/identidade.
+   - Headline automática ou headline específica por vídeo.
+   - @, nome, foto, selo, logo e marca-d’água.
+   - Subtítulo de rodapé opcional.
+   - Prévia do template e player do vídeo original.
+   - Opções de remover faixas/bordas visuais do original quando configuradas.
+   - Sugestão de cortes e inclusão dos trechos do Cortador Inteligente.
+   - Exportação MP4 H.264 com áudio original quando disponível.
+   - Originais não devem ser sobrescritos.
+
+10. RENDERIZAÇÃO
+    - Fila de exportação por lote.
+    - FFmpeg/ffprobe local.
+    - Progresso por lote e por vídeo quando disponível.
+    - Estado: aguardando, renderizando, concluído, falhou ou cancelado.
+    - Retentativa de falhas sem duplicar arquivos concluídos.
+    - Pasta de saída e subpasta por perfil.
+    - Resultado pronto para revisão ou envio à mLabs.
+    - No modo direto, esta etapa deve ser marcada como “Pulada — MP4 original”
+      e não deve criar trabalho no worker de renderização.
+
+11. PREVIEW EM LOTE / REVISÃO
+    - Conferência visual dos MP4 exportados.
+    - Seleção do que pode seguir para publicação.
+    - Separação de pendentes, prontos e falhos.
+    - Revisão de headline, capa, legenda e perfil de destino.
+    - No modo direto, mostrar o vídeo original com o selo “Sem edição” e
+      permitir revisar antes do envio.
+
+12. PUBLICAÇÃO MLABS
+    - Escolha do perfil Instagram/Página e canal Reels.
+    - Abertura de sessão persistente do navegador.
+    - Upload dos MP4.
+    - Publicar agora ou agendar.
+    - Distribuição por dia, horários e dias livres.
+    - Opções de 5 agora e restante agendado quando configurado.
+    - Organização de lotes por perfil.
+    - Conferência de resultados e agenda.
+    - Detecção de sessão expirada e pedido de reconexão.
+    - Tratamento manual de CAPTCHA, login e anúncios da mLabs.
+    - Retry idempotente para evitar publicação duplicada.
+    - O Studio não deve confirmar uma publicação incerta como concluída sem
+      verificar a mLabs.
+
+13. FACEBOOK PÁGINA · REELS
+    - Importação/coleta manual via extensão.
+    - Seleção de Reels e envio ao fluxo local.
+    - Agendamento por Página quando disponível.
+    - Limite diário configurável da Página.
+    - Deve também poder usar a cesta direta, sem aplicar o template do Editor.
+
+14. DESEMPENHO / MÉTRICAS
+    - Captura de números públicos visíveis no Instagram por extensão.
+    - Seguidores, publicações, visualizações e dados públicos disponíveis.
+    - Histórico local para comparar capturas.
+    - Filtros por acesso mLabs, seguidores e estado do perfil.
+    - Não acessa Insights privados.
+
+15. CRIAR ANÚNCIO
+    - Grade/lista de perfis.
+    - Seleção de perfis ativos, expirados ou arquivados.
+    - Captura de seguidores pela extensão.
+    - Preço, quantidade e informações do anúncio.
+    - Exportação/geração da arte do anúncio.
+    - Arquivamento separado de perfis expirados/inativos.
+
+16. PODCAST / CLIPADORES / LABORATÓRIOS AUXILIARES
+    - Importação de vídeos longos e podcasts.
+    - Seleção de trechos e clipes.
+    - Ferramentas de áudio e cortes.
+    - Preparação de clipes para o Editor.
+    - Processamento viral opcional: encurtar ou multiplicar trechos.
+    - Módulos auxiliares de YouTube Shorts, Dailymotion, TikTok e Facebook
+      quando a extensão/adaptador correspondente estiver instalado.
+
+17. PREFERÊNCIAS E OPERAÇÃO LOCAL
+    - Pasta padrão de downloads.
+    - Subpastas e nichos.
+    - Arquivo cookies.txt opcional para mídia autorizada.
+    - Pausar/retomar tarefas.
+    - Encerrar o Studio de forma segura quando a fila estiver ociosa.
+    - Logs locais e arquivos de runtime.
+
+FLUXO ATUAL (COM RENDERIZAÇÃO)
+-------------------------------
+
+Explorar → selecionar vídeo → guardar na cesta → baixar → escolher identidade
+→ editar/enquadrar/headline → renderizar MP4 → revisar → abrir/usar mLabs
+→ subir arquivo → publicar agora ou agendar → confirmar resultado.
+
+PROBLEMA OPERACIONAL
+--------------------
+Quando o usuário só quer publicar o vídeo original, a edição e a renderização
+geram espera, uso de CPU/disco e fila acumulada. Esse trabalho é desnecessário
+quando não há template, corte, headline, marca-d’água ou outra alteração.
+
+UPGRADE PROPOSTO: “CESTA DIRETA → MLABS SEM RENDER”
+----------------------------------------------------
+
+FRONTEND / UX
+
+1. Na barra fixa da seleção e na tela da cesta, adicionar dois botões claros:
+   - “Preparar com edição” (fluxo atual).
+   - “Enviar direto para mLabs — sem editar/renderizar”.
+
+2. Ao clicar em “Enviar direto”, abrir confirmação com:
+   - quantidade de vídeos;
+   - perfil de destino;
+   - origem dos arquivos (MP4 original baixado ou download pendente);
+   - opção “Publicar agora” ou “Agendar”; 
+   - horários/dias livres e limite diário;
+   - campo de legenda/caption da publicação, sem desenhar texto no vídeo;
+   - aviso explícito: “o template não será aplicado e o vídeo não será
+     renderizado”.
+
+3. Depois da confirmação, a cesta deve mostrar o modo selecionado:
+   - “Edição + renderização”; ou
+   - “Direto mLabs”.
+
+4. A tela Renderização não deve colocar itens diretos na fila de FFmpeg. Deve
+   mostrar uma linha informativa: “Renderização pulada — vídeo original”.
+
+5. A tela Publicação mLabs deve mostrar os itens diretos em uma seção própria,
+   com status: aguardando download, pronto para upload, enviando, agendado,
+   publicado, conferência necessária ou falhou.
+
+CONTRATO DE DADOS
+
+Adicionar ao lote/cesta um campo explícito:
+
+    delivery_mode: "rendered" | "direct_mlabs"
+
+Campos recomendados por item:
+
+    source_video_id
+    source_url
+    original_path
+    edited_path (nulo no modo direto)
+    profile_id
+    profile_handle
+    delivery_mode
+    render_status: "pending" | "skipped" | "done" | "failed"
+    render_reason: "direct_mlabs" quando pulado
+    publication_status
+    caption
+    scheduled_for
+    idempotency_key
+    created_at
+    updated_at
+
+BACKEND / FILAS
+
+1. Criar uma operação dedicada, por exemplo:
+
+   POST /api/explore/direct-mlabs
+
+   Corpo mínimo:
+
+   {
+     "session_id": "...",
+     "profile_id": "...",
+     "video_ids": ["..."],
+     "delivery_mode": "direct_mlabs",
+     "publish_mode": "now" | "schedule",
+     "caption": "...",
+     "daily_limit": 5
+   }
+
+2. A operação deve:
+   - validar perfil, vídeos e autorização local;
+   - reutilizar o MP4 original se já existir;
+   - colocar download na fila somente se ainda não existir arquivo íntegro;
+   - aguardar o download terminar;
+   - marcar render_status=skipped;
+   - criar o manifesto de publicação na pasta/banco da mLabs;
+   - nunca chamar o editor, FFmpeg ou worker de renderização;
+   - devolver um batch_id idempotente.
+
+3. O worker mLabs deve aceitar tanto:
+   - itens renderizados, usando edited_path; quanto
+   - itens diretos, usando original_path.
+
+4. O worker deve conferir que o arquivo existe, é MP4 válido e tem tamanho
+   maior que zero antes do upload.
+
+5. Idempotência obrigatória:
+   - chave: profile_id + source_video_id + delivery_mode + publish_mode;
+   - se o mesmo item já estiver agendado ou aguardando conferência, não criar
+     outro upload;
+   - se o resultado for incerto, marcar “Conferir resultado” em vez de reenviar.
+
+6. Não misturar filas:
+   - a fila de renderização continua com os lotes antigos;
+   - a fila direta pode avançar mesmo quando o renderizador está cheio;
+   - limites de concorrência de download e navegador permanecem respeitados.
+
+7. Não apagar o MP4 original antes da publicação/agendamento ser confirmado.
+   Após sucesso confirmado, aplicar a política de limpeza configurada pelo
+   usuário; manter a opção de preservar o original.
+
+REGRAS DE SEGURANÇA E PUBLICAÇÃO
+--------------------------------
+
+- Não publicar sem confirmação explícita do usuário.
+- Login, CAPTCHA, anúncios e seleção de perfil da mLabs continuam sujeitos à
+  ação humana quando a interface exigir.
+- Não acessar cookies de terceiros nem copiar sessões entre perfis.
+- Não enviar item sem perfil de destino definido.
+- Não permitir que “direto” aplique sem querer headline, PNG, marca-d’água,
+  recorte ou legenda queimada no vídeo.
+- Não reiniciar a instância de produção durante lotes ativos sem autorização.
+- Implementar e testar primeiro em uma instância isolada (por exemplo, 8766)
+  com banco/pastas próprias; só depois integrar à 8765.
+
+CRITÉRIOS DE ACEITE
+--------------------
+
+1. Selecionar 5 vídeos no Explorar e escolher “Direto mLabs” cria um lote sem
+   nenhum job na fila FFmpeg.
+2. Os 5 vídeos aparecem como “Renderização pulada — vídeo original”.
+3. Se o MP4 não existir, o download acontece antes do upload.
+4. Se o MP4 já existir, não há novo download nem renderização.
+5. O lote chega à Publicação mLabs com os 5 arquivos corretos.
+6. O usuário consegue escolher publicar agora ou agendar.
+7. O modo direto aceita caption sem gravá-la dentro do vídeo.
+8. Repetir o clique não duplica itens.
+9. Um erro de upload permite retry direto sem renderizar novamente.
+10. O fluxo antigo continua renderizando e publicando como antes.
+11. Fechar/reabrir o navegador preserva o estado do lote.
+12. Um teste com 5 vídeos confirma que a instância isolada não altera banco,
+    fila, contas ou agendamentos da produção.
+
+PLANO DE IMPLEMENTAÇÃO PARA O DEV
+---------------------------------
+
+ETAPA 1 — AUDITORIA
+  - Identificar onde a cesta vira lote de edição.
+  - Identificar o modelo de item de renderização e o manifesto mLabs.
+  - Identificar o worker que escolhe edited_path.
+  - Garantir que original_path já esteja persistido ou criar essa referência.
+
+ETAPA 2 — MODELO E API
+  - Adicionar delivery_mode e render_status sem quebrar lotes antigos.
+  - Criar endpoint/serviço direct_mlabs.
+  - Persistir estados e idempotency_key.
+
+ETAPA 3 — FRONTEND
+  - Adicionar a escolha “Com edição” / “Direto mLabs” na cesta.
+  - Mostrar aviso de que o template não será aplicado.
+  - Mostrar progresso separado de download e upload.
+
+ETAPA 4 — WORKER MLABS
+  - Aceitar original_path quando delivery_mode=direct_mlabs.
+  - Manter fluxo de confirmação, CAPTCHA e conferência.
+  - Não chamar renderizador.
+
+ETAPA 5 — TESTE ISOLADO
+  - Rodar lote pequeno de 5 vídeos em instância isolada.
+  - Verificar que FFmpeg não foi chamado.
+  - Verificar upload/agendamento e idempotência.
+
+ETAPA 6 — ENTREGA
+  - Fazer build frontend.
+  - Rodar testes Python e smoke test real.
+  - Apresentar resultado.
+  - Integrar à produção somente com autorização e janela segura.
+
+COMANDOS DE VALIDAÇÃO
+----------------------
+
+Frontend:
+    cd frontend
+    npm ci
+    npm run build
+
+Python:
+    python -m py_compile wallace_web.py wallace_mlabs.py wallace_editor.py
+    python -m unittest discover -s tests_wallace -p "test_*.py"
+
+Validação obrigatória do novo fluxo:
+    - lote de 5 itens;
+    - contagem de chamadas ao FFmpeg = 0;
+    - 5 arquivos originais íntegros;
+    - manifesto mLabs criado;
+    - sem duplicação após retry/reabertura.
+
+RESUMO PARA O DEV
+------------------
+
+“Adicionar no Wallace Studio um modo de publicação direta. A seleção do
+Explorar/cesta deve oferecer ‘Preparar com edição’ e ‘Enviar direto para
+mLabs — sem editar/renderizar’. No modo direto, baixar ou reutilizar o MP4
+original, pular completamente o Editor e o FFmpeg, marcar renderização como
+skipped/direct_mlabs, criar um item idempotente na fila mLabs, permitir
+publicar agora ou agendar, aceitar caption como texto da publicação e mostrar
+progresso separado. Não alterar o fluxo antigo, não duplicar uploads, não
+apagar o original antes da confirmação e testar primeiro em instância isolada.”
+
+FIM

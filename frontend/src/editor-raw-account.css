@@ -1,0 +1,33 @@
+.raw-account-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,.85fr);gap:18px;align-items:start;max-width:1190px;margin:0 auto}
+.raw-account-main{padding:28px!important}
+.raw-account-eyebrow{font-size:11px;letter-spacing:1.4px;color:#3274cb;font-weight:800}
+.raw-account-main h2{font-weight:750;font-size:25px;line-height:1.25;color:#18283f;margin:12px 0 9px}
+.raw-account-intro{font-size:13px;color:#64758b;line-height:1.65;max-width:680px;margin:0 0 22px}
+.raw-account-choice{display:flex;gap:9px;margin-bottom:22px}
+.raw-account-choice button{flex:1;min-height:47px;padding:10px 12px;border:1px solid #d4dfed;border-radius:10px;background:#fafcff;color:#395270;font-weight:650;cursor:pointer}
+.raw-account-choice button.selected{background:#eaf3ff;color:#1765c8;border-color:#5395e5;display:flex;align-items:center;justify-content:center;gap:8px;cursor:default}
+.raw-account-choice button:disabled{opacity:.5;cursor:not-allowed}
+.raw-account-network{display:flex;align-items:center;gap:13px;background:#f5f8fd;border:1px solid #e1eaf5;border-radius:12px;padding:14px;margin-bottom:20px;color:#396baf}
+.raw-account-network div{display:flex;flex-direction:column;gap:4px}
+.raw-account-network strong{font-size:13px;color:#233c62}
+.raw-account-network span{font-size:12px;line-height:1.4;color:#70829a}
+.raw-account-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.raw-account-fields label{display:flex;flex-direction:column;gap:9px;font-size:13px;font-weight:650;color:#314967}
+.raw-account-fields input{box-sizing:border-box;width:100%;padding:14px 13px;border:1px solid #cfdceb;border-radius:10px;background:#fff;color:#1a2d46;font:13px Inter,system-ui,Arial,sans-serif}
+.raw-account-fields input:focus{outline:none;border-color:#3687e8;box-shadow:0 0 0 3px #3687e823}
+.raw-account-save{margin-top:21px;width:100%;min-height:48px;display:flex;justify-content:center;gap:9px;font-weight:750}
+.raw-account-guidance{font-size:12px;color:#75869c;line-height:1.5;margin:11px 0 0}
+.raw-account-success{background:#eefbf4;border:1px solid #c5ebd5;border-radius:12px;padding:17px;margin-top:19px}
+.raw-account-success>div{display:flex;align-items:center;gap:9px;color:#246e49;font-size:13px}
+.raw-account-success p{font-size:12px;line-height:1.6;color:#44735b;margin:9px 0 13px}
+.raw-account-success>.raw-account-success-actions{display:grid;grid-template-columns:1fr 1.2fr;gap:9px}.raw-account-success button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:43px;font-size:12px}@media(max-width:700px){.raw-account-success-actions{grid-template-columns:1fr}}
+.raw-account-next{padding:23px!important}
+.raw-account-next h3{font-size:16px;color:#183354;margin:0 0 23px}
+.raw-account-step{display:flex;align-items:start;gap:12px;margin-bottom:20px}
+.raw-account-step>span{display:flex;justify-content:center;align-items:center;border-radius:9px;background:#e9f2ff;color:#2571d5;font-weight:800;font-size:12px;width:30px;height:30px;flex:none}
+.raw-account-step strong{color:#263f5e;font-size:13px}
+.raw-account-step p{color:#78899e;font-size:12px;line-height:1.55;margin:5px 0 0}
+.raw-account-note{display:flex;align-items:start;gap:10px;padding:12px;background:#fff8e9;border:1px solid #f3e6c3;border-radius:9px;font-size:11px;line-height:1.5;color:#745d2c}
+.raw-account-note svg{flex:none}
+@media(max-width:960px){.raw-account-layout{grid-template-columns:1fr}.raw-account-next{display:none}}
+@media(max-width:620px){.raw-account-main{padding:18px!important}.raw-account-main h2{font-size:22px}.raw-account-fields{grid-template-columns:1fr}.raw-account-choice{flex-direction:column}}

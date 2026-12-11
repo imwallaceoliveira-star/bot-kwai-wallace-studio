@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Wallace Studio · MP4 direto",
+  "version": "1.0.0",
+  "description": "Baixa um MP4 direto e público escolhido pelo usuário e o abre no Cortador Inteligente do Wallace Studio.",
+  "permissions": ["activeTab", "scripting", "downloads", "storage", "tabs"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*",
+    "http://localhost:8765/*",
+    "http://127.0.0.1:8766/*",
+    "http://localhost:8766/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Enviar MP4 direto ao Wallace Studio", "default_popup": "popup.html" },
+  "content_scripts": [{
+    "matches": [
+      "http://127.0.0.1:8765/*", "http://localhost:8765/*",
+      "http://127.0.0.1:8766/*", "http://localhost:8766/*"
+    ],
+    "js": ["studio-bridge.js"],
+    "run_at": "document_start"
+  }]
+}

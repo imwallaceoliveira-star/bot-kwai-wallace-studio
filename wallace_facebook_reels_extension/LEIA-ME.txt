@@ -1,0 +1,58 @@
+WALLACE STUDIO - FACEBOOK REELS COLLECTOR - v1.1.0
+======================================================
+
+NOVIDADES DA v1.1 - RANKING E SELECAO INTELIGENTE
+- Ranking em tempo real dos Reels JA CARREGADOS na pagina aberta.
+- Contagem de encontrados e dos que mostram views.
+- Filtro de texto entre os titulos visiveis ja coletados.
+- Filtro de views: todas / acima de 1 mil / 10 mil / 50 mil / 100 mil / 1 milhao.
+- Ordenacao: mais visualizados (padrao) ou ordem de carregamento.
+- Selecionar Top 5, Top 10, Top 20 ou Top 50 entre itens com views legiveis.
+- Botao "Carregar mais": rola UMA tela; o usuario decide se quer repetir.
+- Lista com links clicaveis para verificar cada Reel antes do envio.
+- Botao Minimizar/Expandir para nao cobrir os videos.
+- Continua enviando ate 100 links por vez para o Wallace Studio.
+- A lista mantem os links vistos nesta PAGINA durante a sessao, mesmo apos rolar.
+
+O RANKING NAO REPRESENTA OS REELS MAIS VISTOS DE TODO O FACEBOOK.
+Ele compara apenas videos que a pagina realmente carregou e cujas views
+foram exibidas. Indicadores abreviados (16 mil, 1,2 mi) sao aproximacoes.
+Nenhuma consulta oculta, login automatico ou extracao de cookies.
+
+COMO ATUALIZAR NO EDGE (SE VOCE JA INSTALOU A v1.0)
+1. Abra edge://extensions
+2. Na extensao "Wallace Studio - Facebook Reels Collector", clique Atualizar
+   (ou Recarregar no cartao da extensao, conforme a versao do Edge).
+3. Atualize a aba do Facebook com F5. NAO precisa trocar a pasta da extensao.
+4. O Wallace Studio ja tem a integracao: esta atualizacao e somente no navegador.
+5. Abra uma pagina de Reels; veja o novo painel "Ranking da pagina carregada".
+
+INSTALAR DO ZERO
+1. Abra edge://extensions ou chrome://extensions.
+2. Ative Modo de desenvolvedor.
+3. Clique em "Carregar sem compactacao" e selecione esta pasta:
+   C:\Users\Wallace\Downloads\bot kwai\wallace_facebook_reels_extension
+4. Abra o Wallace Studio, depois a pagina de Reels do Facebook.
+
+FLUXO SUGERIDO
+1. Abra https://www.facebook.com/ladroespillados/reels/
+2. Role a pagina normalmente ou clique "Carregar mais" no painel.
+3. Observe a contagem e os primeiros resultados no ranking.
+4. Aplique um minimo de views e clique em Selecionar Top 10.
+5. Confira os links e selecoes. Se precisar, clique em + Selecionar
+   individualmente, ou + Adicionar link.
+6. Clique Enviar ao Studio. Confira os Reels recebidos no Explorar.
+7. Continue pelas Cestas, Downloads e Editor como voce ja fazia.
+
+LIMITACOES
+- O Facebook pode mudar os elementos da pagina; resultados sem views ficam
+  identificados como "Views nao exibidas" e NAO entram na selecao Top.
+- Links de Reels privados/restritos nao sao contornados.
+- O download e best-effort e pode falhar; o Studio informa isso.
+- A extensao nao publica nem agenda conteudo automaticamente.
+- A plataforma e os donos dos videos podem restringir coleta e republicacao;
+  use somente conteudo que voce tenha direito de utilizar.
+
+BACKUP DA VERSAO ANTERIOR
+C:\Users\Wallace\Downloads\bot kwai\backup_facebook_collector_v1_0_20261014_151740
+O ZIP v1.0 original tambem permanece intacto.

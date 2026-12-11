@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wallace Reels</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="logo">W</div>
+    <div><strong>Wallace Reels</strong><small>Ordenar e baixar</small></div>
+    <span id="pageBadge" class="badge">Instagram</span>
+  </header>
+  <main>
+    <p id="pageInfo" class="muted">Abra um perfil ou Reel do Instagram.</p>
+    <div class="toolbar">
+      <label for="sortBy">Ordenar</label>
+      <select id="sortBy">
+        <option value="views">Mais vistos</option>
+        <option value="likes">Mais curtidos</option>
+        <option value="comments">Mais comentados</option>
+        <option value="newest">Mais recentes</option>
+        <option value="oldest">Mais antigos</option>
+      </select>
+    </div>
+    <div class="buttons">
+      <button id="scan" class="primary">Ler Reels desta página</button>
+      <button id="selectDownloadable" class="secondary" disabled>Selecionar MP4s diretos</button>
+    </div>
+    <div class="quickselect">
+      <button id="selectTop5" class="secondary" disabled>Top 5</button>
+      <button id="selectTop10" class="secondary" disabled>Top 10</button>
+      <button id="selectAll" class="secondary" disabled>Selecionar todos</button>
+    </div>
+    <div class="summary">
+      <span id="summaryCount">Nenhum Reel lido</span>
+      <span id="downloadCount">0 MP4 direto</span>
+    </div>
+    <section id="results" class="results" aria-live="polite">
+      <div class="empty">Clique em “Ler Reels desta página”. A extensão percorre a página atual e ordena apenas os números que o Instagram mostra.</div>
+    </section>
+    <div class="actionbar">
+      <button id="download" class="download" disabled>Baixar selecionados no PC</button>
+      <button id="sendStudio" class="secondary" disabled>Enviar ao Explorar do Studio 65</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+    <details class="note">
+      <summary>Como funciona o download</summary>
+      <p>Salva em <b>Downloads/Wallace Studio Reels/@perfil</b>. Só baixa links HTTPS de MP4 direto expostos pelo player. Se o Reel usar blob, HLS ou uma playlist, abra o Reel e tente novamente; a extensão não contorna proteção nem recompõe streaming.</p>
+      <p>“Mais vistos” usa a contagem visível na página. Se o Instagram não mostrar visualizações, o Reel aparece sem número e fica abaixo dos que têm métrica.</p>
+    </details>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
+

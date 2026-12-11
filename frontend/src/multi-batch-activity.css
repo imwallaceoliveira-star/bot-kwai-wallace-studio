@@ -1,0 +1,23 @@
+.multi-batch-activity { margin-bottom: 16px; }
+.multi-batch-activity .panel-actions>span { display: flex; align-items: center; gap: 6px; color: #3979be; font-size: 11px; }
+.multi-batch-activity-layout { display: grid; grid-template-columns: minmax(220px,.8fr) minmax(0,1.5fr); gap: 12px; margin-top: 12px; }
+.multi-batch-activity-list { max-height: 320px; overflow: auto; border: 1px solid #d9e6f5; border-radius: 12px; }
+.multi-batch-activity-list button { display: flex; align-items: center; gap: 7px; width: 100%; padding: 11px; border: 0; border-bottom: 1px solid #e5edf7; background: rgba(255,255,255,.75); color: #203650; text-align: left; cursor: pointer; }
+.multi-batch-activity-list button:hover,.multi-batch-activity-list button.selected { background: #edf6ff; }
+.multi-batch-activity-list button>span { display: grid; flex: 1; min-width: 0; gap: 3px; }
+.multi-batch-activity-list strong { overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.multi-batch-activity-list small { color: #7689a2; font-size: 9px; }
+.multi-batch-activity-list em { color: #2675c5; font-size: 9px; font-style: normal; }
+.multi-batch-activity-list svg { transform: rotate(-90deg); color: #8da5bf; }
+.multi-batch-activity-detail { min-height: 130px; max-height: 320px; overflow: auto; border: 1px solid #d9e6f5; border-radius: 12px; background: rgba(255,255,255,.75); }
+.multi-batch-activity-detail-head { display: flex; justify-content: space-between; gap: 10px; padding: 11px; border-bottom: 1px solid #e5edf7; color: #2d6faf; font-size: 11px; }
+.multi-batch-activity-detail-head span { color: #7689a2; }
+.multi-batch-activity-row { display: flex; align-items: center; gap: 9px; padding: 9px 11px; border-bottom: 1px solid #e8eff8; }
+.multi-batch-activity-avatar { display: grid; flex: none; place-items: center; width: 29px; height: 29px; border-radius: 50%; background: #e4f1ff; color: #276fbc; font-size: 11px; font-weight: 750; }
+.multi-batch-activity-copy { display: grid; flex: 1; min-width: 0; gap: 3px; }
+.multi-batch-activity-copy strong { color: #263b55; font-size: 10px; }
+.multi-batch-activity-copy small { overflow: hidden; color: #73869e; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.multi-batch-activity-state { color: #236db8; font-size: 9px; font-weight: 700; }
+.multi-batch-activity-loading,.multi-batch-activity-error { padding: 20px; color: #7185a0; font-size: 11px; }
+.multi-batch-activity-error { color: #b55d37; }
+@media (max-width: 800px) { .multi-batch-activity-layout { grid-template-columns: 1fr; } .multi-batch-activity-list { max-height: 170px; } }

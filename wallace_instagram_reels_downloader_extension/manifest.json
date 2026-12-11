@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Wallace Studio · Instagram Reels",
+  "version": "1.0.2",
+  "description": "Ordene Reels carregados no Instagram e baixe MP4s diretos para o computador.",
+  "permissions": ["activeTab", "tabs", "downloads", "storage"],
+  "host_permissions": [
+    "https://www.instagram.com/*",
+    "https://instagram.com/*",
+    "https://*.cdninstagram.com/*",
+    "https://*.fbcdn.net/*",
+    "http://127.0.0.1:8765/*"
+  ],
+  "action": {
+    "default_title": "Wallace Reels · ordenar e baixar",
+    "default_popup": "popup.html"
+  },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["https://www.instagram.com/*", "https://instagram.com/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }]
+}
+

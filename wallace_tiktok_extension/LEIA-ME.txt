@@ -1,0 +1,16 @@
+WALLACE STUDIO · TIKTOK COLLECTOR
+
+Instalação local no Chrome ou Edge:
+1. Abra chrome://extensions ou edge://extensions.
+2. Ative o modo do desenvolvedor.
+3. Escolha Carregar sem compactação e selecione esta pasta.
+4. Atualize a aba do Wallace Studio e abra uma busca pública do TikTok.
+
+Uso:
+- No Explorar do Studio, digite um tema ou @perfil e clique em Abrir TikTok.
+- Marque os vídeos carregados na página do TikTok.
+- Clique em Enviar seleção ao Studio no painel fixo.
+- A seleção aparece em uma nova aba do Explorar para revisar e guardar em Cestas.
+
+O coletor lê URLs, títulos, miniaturas e contagens disponíveis no DOM visível.
+Não lê cookies, não usa API e não baixa ou publica sozinho.

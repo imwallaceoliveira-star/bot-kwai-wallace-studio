@@ -1,0 +1,88 @@
+WALLACE STUDIO — RELATÓRIO DO UPGRADE (05/12/2026)
+
+Escopo aplicado
+==============
+Foi implementada a primeira entrega segura do prompt de upgrade, sem reiniciar
+nem alterar a instância de produção 127.0.0.1:8765:
+
+1. Cesta direta → mLabs
+   - Nova opção explícita no diálogo de produção do Explorar/cestas.
+   - Baixa ou reutiliza o MP4 original e envia/agenta na mLabs.
+   - Não chama Editor, não cria render_queue e não inicia FFmpeg de render.
+   - Desativa visualmente as opções de edição quando o modo direto é escolhido.
+   - Identidade visual, headline, PNG, marca-d’água, recorte, filtros e texto
+     queimado ficam fora do vídeo. A legenda continua sendo texto da publicação.
+   - O original é mantido até a confirmação do fluxo; não é marcado para limpeza
+     automática neste caminho.
+
+2. Estados e acompanhamento
+   - O lote registra render_status=skipped e render_reason=direct_mlabs por item.
+   - A esteira reconhece Pronto para mLabs, Enviando à mLabs, Na fila mLabs e
+     Conferir resultado sem tentar localizar uma fila de render inexistente.
+   - Resultado externo incerto não é reenviado automaticamente; fica em
+     Conferir resultado.
+   - O fluxo antigo (baixar → editar → renderizar → revisar/mLabs) permanece
+     disponível e não usa o caminho direto sem a escolha explícita.
+
+3. Idempotência
+   - O fingerprint antigo continua compatível para lotes manuais existentes.
+   - Novas intenções distinguem modo direto/renderizado, modo de entrega,
+     distribuição, limite e horários. Repetir a mesma intenção encontra o lote
+     existente; uma nova publicação intencional pode usar outro modo/horário.
+
+4. Responsividade/isolamento
+   - O download e a consulta de vagas da mLabs continuam dentro do worker de
+     lote, não na thread HTTP da interface. A UI permanece navegável enquanto
+     o lote trabalha.
+   - A arquitetura existente já mantém sincronização de calendário, cache curto
+     e deduplicação por conta; o modo direto reutiliza essa rotina somente antes
+     do envio quando o agendamento exige vagas.
+   - `Studio.app` agora é uma referência interna para o worker, sem criar um
+     novo processo ou alterar portas/sessões.
+
+Arquivos alterados
+==================
+- frontend/src/ExploreBasketLab.tsx
+  Adiciona o seletor de fluxo completo/direto, os botões separados e o campo
+  `direct_mlabs` no POST de preparação.
+- wallace_web.py
+  Propaga `direct_mlabs`, preserva MP4 original, atualiza estados e encaminha
+  um job sintético apenas para a rotina de publicação mLabs (não para o Editor).
+- wallace_onlypult_flow.py
+  Aceita o modo direto, mantém estados visíveis, callback sem fila de render e
+  fingerprints por intenção.
+- tests_wallace/test_direct_mlabs.py
+  Teste isolado que simula download, verifica zero chamada ao Editor/render e
+  confirma o envio do MP4 original à fila mLabs simulada.
+
+Validação executada
+===================
+- `python -m py_compile wallace_web.py wallace_onlypult_flow.py wallace_mlabs.py`
+  passou.
+- `npm run build` (inclui `tsc --noEmit`) passou; Vite gerou o bundle de produção.
+- `python -m unittest tests_wallace.test_onlypult_flow_viral -q` passou (5 testes).
+- `python -m unittest tests_wallace.test_direct_mlabs -v` passou (1 teste).
+- A descoberta completa de testes foi iniciada em diretório temporário, mas há
+  supervisores de renderização legados que tentam abrir bancos já removidos e
+  imprimem `sqlite3.OperationalError: unable to open database file`. Isso é
+  ruído de infraestrutura dos testes existentes; não foi usado nenhum dado da
+  produção e não foi mascarado como sucesso.
+
+Não validado ainda
+==================
+- Upload/agendamento real na mLabs, por depender de sessão humana e conta real.
+- Reabertura do navegador durante um lote real.
+- Benchmark de 500 vídeos e uso de CPU/disco em produção.
+- Integração na porta 8765.
+
+Plano seguro de integração/rollback
+===================================
+1. Copiar o código para uma pasta de teste com banco, downloads e sessões
+   separados e iniciar em 127.0.0.1:8766.
+2. Usar contas/mock autorizado e um lote de 1–5 MP4s; conferir que a fila de
+   render permanece vazia e que o status chega a Na fila mLabs.
+3. Só depois de aprovação explícita, publicar o bundle/backend na produção.
+4. Rollback: restaurar `frontend/src/ExploreBasketLab.tsx`, `wallace_web.py` e
+   `wallace_onlypult_flow.py` para as cópias anteriores e manter os bancos de
+   produção intactos. A mudança não executou reinício, cancelamento ou limpeza
+   na instância 65/8765.

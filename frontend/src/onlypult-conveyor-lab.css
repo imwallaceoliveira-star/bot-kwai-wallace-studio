@@ -1,0 +1,189 @@
+.onlylab{width:100%;max-width:1560px;margin:0 auto;padding:4px 0 26px;color:var(--text,#19243d);font-family:inherit}
+.onlylab *{box-sizing:border-box}
+.onlylab button,.onlylab input,.onlylab select,.onlylab textarea{font:inherit}
+.onlylab button{cursor:pointer}
+.onlylab button:disabled{cursor:not-allowed;opacity:.46}
+.onlylab h2,.onlylab h3,.onlylab p{margin:0}
+.onlylab-intro{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:12px 4px 24px}
+.onlylab-intro h2{font-size:clamp(22px,2.3vw,31px);letter-spacing:-.035em;font-weight:730;margin:7px 0}
+.onlylab-intro p{font-size:13px;color:var(--muted,#748095);max-width:700px;line-height:1.6}
+.onlylab-eyebrow{display:flex;gap:7px;align-items:center;color:#209a89;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:.12em}
+.onlylab-summary{display:flex;background:rgba(255,255,255,.65);border:1px solid rgba(140,151,173,.20);padding:14px 18px;border-radius:18px;box-shadow:0 7px 28px #14213a0b;gap:20px}
+.onlylab-summary span{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--muted,#798497);min-width:62px;white-space:nowrap}
+.onlylab-summary strong{font-size:23px;color:var(--text,#26324a);font-weight:750;line-height:1.1}
+.onlylab-safety{border:1px solid #bbe8dc;background:#e8f8f1;color:#286453;border-radius:15px;padding:12px 15px;display:flex;align-items:center;gap:10px;font-size:12px;line-height:1.55;margin-bottom:18px}
+.onlylab-safety svg{flex-shrink:0}
+.onlylab-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:15px}
+.onlylab-toolbar-left,.onlylab-toolbar-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.onlylab-toolbar-left>span{color:var(--muted,#8790a2);font-size:12px}
+.onlylab-primary,.onlylab-subtle{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:11px;padding:10px 14px;font-size:12px;font-weight:750;transition:transform .13s,box-shadow .13s,background .13s}
+.onlylab-primary{color:white;background:#129c87;box-shadow:0 4px 13px #139b8724}
+.onlylab-primary:not(:disabled):hover{background:#0e8976;transform:translateY(-1px)}
+.onlylab-subtle{color:var(--text,#2c3850);background:#ffffffc9;border-color:#e2e7ef}
+.onlylab-subtle:hover{background:#f1f6f8}
+.onlylab-chooser{background:#fff;border:1px solid #e5ebf0;border-radius:17px;box-shadow:0 12px 50px #101c381c;padding:16px;margin-bottom:17px;max-width:480px}
+.onlylab-chooser-top,.onlylab-dialog-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.onlylab-chooser-top strong{font-size:14px}
+.onlylab-chooser-top>button,.onlylab-dialog-title>button{border:0;background:#f0f3f8;color:#536177;border-radius:9px;padding:6px;display:flex}
+.onlylab-search{margin:12px 0;display:flex;gap:7px;align-items:center;border:1px solid #e2e7ef;border-radius:10px;padding:8px 11px;color:#83909e}
+.onlylab-search input{border:0;outline:none;flex:1;background:transparent;min-width:0;font-size:12px;color:#233047}
+.onlylab-profile-results{max-height:240px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.onlylab-profile-results>button{display:flex;align-items:center;gap:8px;padding:8px;border-radius:10px;border:1px solid #edf0f5;background:#fbfcfe;text-align:left;min-width:0}
+.onlylab-profile-results>button>span:nth-child(2){display:flex;flex:1;flex-direction:column;min-width:0;gap:3px}
+.onlylab-profile-results strong{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.onlylab-profile-results small{font-size:10px;color:#8792a4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.onlylab-avatar{height:32px;width:32px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:11px;background:linear-gradient(140deg,#ffebe8,#dcecf8);color:#cf5a7a;font-weight:750;font-size:15px}
+.onlylab-empty{padding:54px 25px;background:#ffffffb0;border:1px dashed #d6dfe8;border-radius:21px;display:flex;align-items:center;flex-direction:column;text-align:center;gap:13px}
+.onlylab-empty h3{font-size:17px}
+.onlylab-empty p{font-size:12px;color:#808da1;max-width:430px}
+.onlylab-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;align-items:start}
+.onlylab-lane{min-width:0;border-radius:20px;background:rgba(255,255,255,.78);border:1px solid #dde4ed;box-shadow:0 10px 32px #2534500a;overflow:hidden}
+.onlylab-lane-top{padding:15px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #e7edf4;background:linear-gradient(115deg,#fff,#f7fafc)}
+.onlylab-lane-check input{accent-color:#119e8a;height:16px;width:16px;cursor:pointer}
+.onlylab-lane-name{display:flex;flex-direction:column;min-width:0;gap:3px;flex:1}
+.onlylab-lane-name strong{font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.onlylab-lane-name small{color:#8894a4;font-size:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.onlylab-count{background:#eef7f4;color:#219583;border-radius:30px;white-space:nowrap;padding:6px 9px;font-size:10px;font-weight:750}
+.onlylab-icon{border:0;background:transparent;color:#8090a4;display:flex;padding:4px}
+.onlylab-main,.onlylab-planner,.onlylab-reels{padding:15px;border-bottom:1px solid #e7edf4}
+.onlylab-section-title{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:12px}
+.onlylab-section-title>span{display:flex;align-items:center;gap:7px;font-weight:750;font-size:12px;color:#34425b}
+.onlylab-section-title>small{font-size:10px;color:#8995a7}
+.onlylab-section-title>button{border:1px solid #bedfd7;background:#edfbf6;color:#168774;padding:6px 10px;border-radius:8px;font-size:10px;font-weight:750}
+.onlylab-fields{display:grid;grid-template-columns:1fr;gap:9px}
+.onlylab-fields label,.onlylab-reel-body details label,.onlylab-two-fields label,.onlylab-publish-options label{display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:700;color:#738097}
+.onlylab-fields textarea,.onlylab-fields input,.onlylab-reel-body textarea,.onlylab-reel-body input,.onlylab-start input,.onlylab-publish-options input,.onlylab-publish-options select,.onlylab-two-fields input{width:100%;border:1px solid #dce3ed;border-radius:9px;min-height:37px;outline:0;padding:8px 10px;background:#fff;color:#27344d;font-size:12px;font-weight:500}
+.onlylab-fields textarea,.onlylab-reel-body textarea{min-height:65px;resize:vertical}
+.onlylab-fields input:focus,.onlylab-fields textarea:focus,.onlylab-reel-body input:focus,.onlylab-reel-body textarea:focus,.onlylab-publish-options input:focus,.onlylab-publish-options select:focus{border-color:#27b4a3;box-shadow:0 0 0 3px #28b6a21a}
+.onlylab-mini-check{display:flex!important;align-items:center;flex-direction:row!important;gap:7px;margin-top:10px;color:#718096!important;font-weight:500!important;font-size:11px!important}
+.onlylab-mini-check input{width:auto!important;min-height:0!important;accent-color:#159d8c}
+.onlylab-drop{border:1.5px dashed #a5dcd1;border-radius:12px;background:linear-gradient(105deg,#effaf6,#f7fbff);margin:15px;padding:17px 13px;display:flex;gap:10px;align-items:center;color:#159a88;transition:.15s}
+.onlylab-drop.onlylab-dragging{background:#daf9eb;border-color:#00a98d;box-shadow:0 0 0 4px #21a68c16}
+.onlylab-drop>div{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+.onlylab-drop strong{font-size:11px;color:#317968}
+.onlylab-drop span{font-size:10px;color:#819d99}
+.onlylab-drop button{display:flex;align-items:center;gap:5px;background:#fff;border:1px solid #bee2d8;border-radius:9px;color:#158c78;padding:7px 9px;font-size:10px;font-weight:750;white-space:nowrap}
+.onlylab-reels{padding-top:1px}
+.onlylab-reel{display:flex;align-items:flex-start;gap:9px;border:1px solid #e9edf3;border-radius:12px;padding:8px;margin-bottom:7px;background:#fff}
+.onlylab-reel-thumb{width:51px;height:58px;flex-shrink:0;border:0;border-radius:9px;color:#557188;background:linear-gradient(145deg,#e9eff7,#ecf8f4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.onlylab-reel-thumb>span{font-size:9px;font-weight:800}
+.onlylab-reel-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.onlylab-reel-body>strong{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.onlylab-reel-body>small{color:#8e9aab;font-size:10px}
+.onlylab-reel-body details{font-size:11px;color:#2f9a85;margin-top:3px}
+.onlylab-reel-body summary{cursor:pointer}
+.onlylab-reel-body details label{margin-top:9px}
+.onlylab-reel-actions{display:flex;flex-direction:column;gap:3px}
+.onlylab-reel-actions button{border:0;background:#f3f6fa;color:#8392a6;border-radius:6px;display:flex;padding:5px}
+.onlylab-reel-actions button:hover{color:#bb4f65}
+.onlylab-planner{border-bottom:0}
+.onlylab-mode{display:flex;gap:5px;background:#eef2f7;border-radius:9px;padding:4px;margin-bottom:14px}
+.onlylab-mode button{flex:1;min-width:0;background:transparent;color:#7b889b;border:0;border-radius:7px;padding:8px 5px;font-size:10px;font-weight:700}
+.onlylab-mode button.active{background:#fff;color:#179981;box-shadow:0 2px 8px #24354b12}
+.onlylab-day-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:10px}
+.onlylab-day-row button{border-radius:7px;border:1px solid #e1e6ec;padding:7px 2px;font-size:10px;background:#fff;color:#8892a2}
+.onlylab-day-row button.active{background:#18a38e;color:#fff;border-color:#18a38e}
+.onlylab-time-tags{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.onlylab-time-tags>span{display:flex;gap:5px;align-items:center;background:#eaf6f3;border:1px solid #c9e8dd;color:#168d79;font-size:10px;padding:6px 8px;border-radius:8px}
+.onlylab-time-tags>span button{border:0;background:transparent;color:inherit;display:flex;padding:0}
+.onlylab-time-tags>label{display:flex;align-items:center;gap:5px;font-size:10px;color:#8290a1}
+.onlylab-time-tags input{width:100px;padding:5px;border:1px solid #dce3ed;border-radius:7px;background:#fff;color:#2b3f51;font-size:10px}
+.onlylab-two-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.onlylab-two-fields small{grid-column:span 2;color:#8b97a7;font-size:10px}
+.onlylab-help{font-size:11px;color:#8792a0;line-height:1.6}
+.onlylab-start{display:flex;align-items:center;gap:8px;color:#69768a;font-size:11px;margin:12px 0}
+.onlylab-start input{max-width:170px;min-height:32px}
+.onlylab-publish-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f6f8fb;border:1px solid #e5eaf0;border-radius:12px;padding:11px}
+.onlylab-publish-options>div{min-width:0}
+.onlylab-publish-options label{color:#53627a}
+.onlylab-publish-options small{color:#91a0ad;font-size:9px;display:block;margin-top:4px}
+.onlylab-distribution{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.onlylab-distribution span{display:flex;align-items:center;gap:5px;border-radius:7px;background:#eaf6f2;color:#238a72;font-size:10px;padding:7px 9px;font-weight:650}
+.onlylab-distribution span:nth-child(3){background:#f0f2f6;color:#6b7789}
+.onlylab-slot-preview{margin-top:12px;border:1px dashed #cbd9df;padding:11px;border-radius:10px}
+.onlylab-slot-preview>strong{font-size:10px;color:#6d7c8e}
+.onlylab-slot-preview>div{margin-top:7px;display:flex;gap:5px;flex-wrap:wrap}
+.onlylab-slot-preview span{font-size:10px;border-radius:7px;background:#eef3f7;color:#5f7280;padding:6px 8px}
+.onlylab-notice{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff8e8;border:1px solid #f2dcb1;color:#946c2b;border-radius:10px;padding:11px 15px;margin:15px 0;font-size:12px}
+.onlylab-notice button{border:0;background:transparent;color:inherit}
+.onlylab-overlay{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;background:#121e35a8;padding:18px;backdrop-filter:blur(7px)}
+.onlylab-dialog{width:min(540px,100%);max-height:90vh;overflow:auto;background:#fff;color:#26334c;border:1px solid #e0e6ef;border-radius:19px;padding:22px;box-shadow:0 24px 100px #01081444}
+.onlylab-dialog-title h3{font-size:18px;font-weight:750;line-height:1.3}
+.onlylab-dialog-title small{display:block;color:#8895a7;font-size:11px;margin-top:5px}
+.onlylab-dialog p{font-size:12px;color:#6d7b90;line-height:1.6;margin-top:16px}
+.onlylab-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:23px;flex-wrap:wrap}
+.onlylab-review{width:min(680px,100%)}
+.onlylab-review-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:21px}
+.onlylab-review-summary>span{background:#f3f7f8;border:1px solid #e5eaee;padding:11px;border-radius:10px;display:flex;flex-direction:column;gap:6px;font-size:10px;color:#748295}
+.onlylab-review-summary strong{font-size:23px;color:#28384b}
+.onlylab-review-list{margin-top:14px;border:1px solid #e7edf2;border-radius:11px;max-height:250px;overflow:auto}
+.onlylab-review-list>div{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #edf0f5;font-size:11px}
+.onlylab-review-list>div:last-child{border-bottom:0}
+.onlylab-review-list svg{color:#169d84;flex-shrink:0}
+.onlylab-review-list span{flex:1}
+.onlylab-review-list small{font-size:10px;color:#8090a0}
+.onlylab-dialog .onlylab-alert{background:#f1f8ff;color:#637c94;border:1px solid #dbe7f5;border-radius:9px;padding:10px;font-size:11px}
+.onlylab-video-preview video{display:block;width:100%;max-height:65vh;margin-top:15px;background:#111827;border-radius:12px}
+@media(max-width:1100px){.onlylab-lanes{grid-template-columns:1fr}.onlylab-lane{max-width:820px;width:100%}}
+@media(max-width:700px){.onlylab-intro{align-items:flex-start;flex-direction:column;gap:12px}.onlylab-summary{width:100%;justify-content:space-between}.onlylab-toolbar{align-items:stretch;flex-direction:column}.onlylab-toolbar-left,.onlylab-toolbar-right{justify-content:space-between}.onlylab-toolbar-left>span{display:none}.onlylab-profile-results{grid-template-columns:1fr}.onlylab-lane-top{gap:7px;padding:11px}.onlylab-count{font-size:9px}.onlylab-main,.onlylab-planner,.onlylab-reels{padding:11px}.onlylab-drop{margin:11px;padding:12px;flex-wrap:wrap}.onlylab-drop>div{min-width:150px}.onlylab-publish-options{grid-template-columns:1fr}.onlylab-review-summary{grid-template-columns:repeat(2,1fr)}.onlylab-review-list>div{flex-wrap:wrap}.onlylab-dialog{padding:17px}.onlylab-start{flex-wrap:wrap}}
+
+
+/* Esteira Onlypult LAB — agendamento guiado v2. */
+.onlylab-guided{display:flex;flex-direction:column;gap:12px}
+.onlylab-guided>.onlylab-section-title{margin-bottom:0}
+.onlylab-flow-step{border:1px solid #e2e8f0;border-radius:13px;padding:14px;background:linear-gradient(145deg,#fff,#f8fafc)}
+.onlylab-flow-heading{display:flex;align-items:center;gap:11px;margin-bottom:13px}
+.onlylab-flow-heading>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.onlylab-flow-heading strong{font-size:12px;color:#36445a;font-weight:750}
+.onlylab-flow-heading small{color:#8895a6;font-size:10px;line-height:1.5}
+.onlylab-step-number{display:grid;place-items:center;border-radius:10px;background:#e1f5ef;color:#12967d;font-weight:800;font-size:12px;width:31px;height:31px;flex-shrink:0}
+.onlylab-count-control{display:flex;align-items:center;gap:7px;padding-left:42px}
+.onlylab-count-control>button{display:grid;place-items:center;width:33px;height:35px;border:1px solid #dee6ed;border-radius:9px;background:#f0f4f8;color:#52647b}
+.onlylab-count-control>input{width:76px;text-align:center;min-height:35px;padding:7px;border:1px solid #cddce3;border-radius:9px;font-size:14px;font-weight:760;color:#28435c;background:#fff}
+.onlylab-count-control>.onlylab-all-now{width:auto;padding:7px 12px;background:#e2f7f1;border-color:#b9e8dc;color:#168f7b;font-size:11px;font-weight:750;white-space:nowrap}
+.onlylab-count-control>.onlylab-all-now:hover{background:#d4f3e9}
+.onlylab-strategy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.onlylab-strategy>button{display:flex;align-items:flex-start;flex-direction:column;text-align:left;gap:7px;border:1px solid #dfe6ee;background:#fff;border-radius:11px;min-height:93px;padding:11px;color:#7b879b}
+.onlylab-strategy>button strong{font-size:11px;font-weight:740;color:#46566c;line-height:1.35}
+.onlylab-strategy>button small{font-size:9px;line-height:1.45;color:#929faf}
+.onlylab-strategy>button.active{background:#e7f9f3;border-color:#29a98f;box-shadow:0 0 0 2px #22ad9210;color:#1b9b83}
+.onlylab-strategy>button.active strong{color:#147b67}
+.onlylab-strategy>button.active small{color:#5c9b8c}
+.onlylab-strategy-settings{background:#f6f9fb;border:1px solid #e1e8ee;border-radius:10px;margin-top:11px;padding:12px}
+.onlylab-strategy-settings>label{display:flex;flex-direction:column;gap:6px;color:#5f7085;font-size:10px;font-weight:700;min-width:0}
+.onlylab-strategy-settings label input,.onlylab-strategy-settings label select{width:100%;min-height:36px;border:1px solid #d7e1e9;border-radius:8px;background:#fff;color:#2e4159;font-size:12px;padding:7px}
+.onlylab-strategy-settings>small{display:block;color:#8d99a9;font-size:10px;line-height:1.6;margin-top:9px}
+.onlylab-day-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.onlylab-day-settings>.onlylab-day-message,.onlylab-day-settings>.onlylab-advanced-days{grid-column:1/-1}
+.onlylab-day-message{font-size:10px;color:#748598;line-height:1.6}
+.onlylab-advanced-days{border-top:1px solid #e1e8ee;padding-top:9px}
+.onlylab-advanced-days summary{font-size:10px;color:#39937f;cursor:pointer}
+.onlylab-advanced-days .onlylab-day-row{margin:10px 0 0}
+.onlylab-simple-preview{margin-top:0;background:#fbfcfe}
+.onlylab-simple-preview .onlylab-schedule-list{display:flex;flex-direction:column;gap:5px;margin-top:9px}
+.onlylab-simple-preview .onlylab-schedule-list>span{display:block;border:0;border-radius:7px;background:#eef3f7;padding:7px 9px;color:#657b91;font-size:10px}
+.onlylab-simple-preview .onlylab-schedule-list b{color:#19967d;font-weight:750;margin-right:4px}
+.onlylab-guided .onlylab-distribution{margin-top:0}
+@media(max-width:650px){
+ .onlylab-flow-step{padding:11px}
+ .onlylab-count-control{padding-left:0;flex-wrap:wrap}
+ .onlylab-strategy{grid-template-columns:1fr}
+ .onlylab-strategy>button{min-height:56px;padding:9px 11px;display:grid;grid-template-columns:20px 1fr;column-gap:8px;row-gap:2px;align-items:center}
+ .onlylab-strategy>button svg{grid-row:1/3}
+ .onlylab-strategy>button strong,.onlylab-strategy>button small{grid-column:2}
+ .onlylab-day-settings{grid-template-columns:1fr 1fr}
+ .onlylab-day-settings>label:first-child{grid-column:1/-1}
+ .onlylab-day-settings>.onlylab-day-message{grid-column:1/-1}
+}
+
+/* Integrated production monitoring and explicit mLabs dispatch */
+.onlylab-flow-monitor{border:1px solid #c9dfe8;background:#f7fcfd;border-radius:14px;padding:12px 15px;margin:13px 0 16px}
+.onlylab-flow-monitor>strong{font-size:12px;color:#345c6b}
+.onlylab-flow-monitor>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.onlylab-flow-monitor span{background:#fff;border:1px solid #dde8ed;border-radius:8px;padding:7px 9px;font-size:10px;color:#60798b;max-width:100%;overflow-wrap:anywhere}
+.onlylab-sendbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;background:linear-gradient(120deg,#eefaf5,#f3f9fd);border-top:1px solid #dce9e6}
+.onlylab-sendbar>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.onlylab-sendbar strong{font-size:11px;color:#287c6d}
+.onlylab-sendbar small{font-size:10px;color:#7d99a0;line-height:1.5}
+.onlylab-sendbar button{flex-shrink:0;font-size:11px}
+@media(max-width:650px){.onlylab-sendbar{flex-direction:column;align-items:stretch}.onlylab-sendbar button{width:100%}}

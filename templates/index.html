@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kwai Downloader Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow">Downloader local</p>
+        <h1>Kwai Downloader Pro</h1>
+        <p class="hero-text">Cole textos com frases, propaganda, blocos copiados do celular ou links curtos do Kwai. O app identifica os links válidos, remove duplicados e processa tudo em lote.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="ghost-btn" id="themeToggle" type="button">Alternar tema</button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel input-panel">
+        <div class="panel-head">
+          <h2>Entrada</h2>
+          <p>Cole qualquer texto com links do Kwai.</p>
+        </div>
+
+        <textarea id="bulkText" placeholder='Exemplo:
+"Muita gente está falando sobre esta notícia! https://k.kwai.com/p/u6zt2DCH"
+"Todos a meu redor estão falando sobre esta notícia! https://k.kwai.com/p/xlKC4mvJ"'></textarea>
+
+        <div class="action-row">
+          <button class="secondary-btn" id="parseBtn" type="button">Detectar links</button>
+          <button class="primary-btn" id="downloadBtn" type="button">Baixar vídeos</button>
+          <button class="ghost-btn" id="clearBtn" type="button">Limpar</button>
+        </div>
+
+        <div class="detected-box">
+          <div class="detected-head">
+            <h3>Links detectados</h3>
+            <span id="detectedCount">0</span>
+          </div>
+          <ul id="detectedList" class="link-list empty-state">
+            <li>Nenhum link detectado ainda.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel status-panel">
+        <div class="panel-head">
+          <h2>Status</h2>
+          <p>Acompanhe progresso, sucessos e falhas em tempo real.</p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><span>Total</span><strong id="statTotal">0</strong></article>
+          <article class="stat-card success"><span>Sucesso</span><strong id="statSuccess">0</strong></article>
+          <article class="stat-card fail"><span>Falhas</span><strong id="statFail">0</strong></article>
+          <article class="stat-card active"><span>Ativos</span><strong id="statActive">0</strong></article>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>Progresso</span>
+            <strong id="progressLabel">0%</strong>
+          </div>
+          <div class="progress-bar">
+            <div id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="history-box">
+          <div class="detected-head">
+            <h3>Histórico</h3>
+            <span id="historyCount">0</span>
+          </div>
+          <div id="results" class="results empty-state">Aguardando processamento.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

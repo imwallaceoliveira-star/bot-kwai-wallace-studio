@@ -1,0 +1,76 @@
+#wallace-fb-panel {
+  position:fixed!important;right:16px!important;bottom:16px!important;
+  z-index:2147483647!important;width:336px!important;
+  max-height:min(84vh,740px)!important;max-width:calc(100vw - 32px)!important;
+  display:flex!important;flex-direction:column!important;gap:8px!important;
+  box-sizing:border-box!important;overflow:auto!important;
+  color:#f5f8ff!important;background:#131e31!important;
+  border:1px solid #506486!important;border-radius:14px!important;
+  box-shadow:0 8px 26px #0019!important;padding:13px!important;
+  font:13px/1.35 Arial,sans-serif!important;
+}
+#wallace-fb-panel strong {color:#fff!important;font-size:14px!important}
+#wallace-fb-panel button {
+  font:12px Arial,sans-serif!important;padding:8px!important;
+  border-radius:8px!important;cursor:pointer!important;
+  border:1px solid #536585!important;background:#2e3d59!important;
+  color:#fff!important;min-height:30px!important;
+}
+#wallace-fb-panel button:hover {background:#405579!important}
+#wallace-fb-panel button:disabled {opacity:.45!important;cursor:not-allowed!important}
+#wallace-fb-panel .wallace-fb-heading {display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+#wallace-fb-panel .wallace-fb-heading button {padding:3px 9px!important;font-size:11px!important;min-height:24px!important}
+#wallace-fb-count,#wallace-fb-found {font-size:12px!important;color:#dce7f8!important}
+#wallace-fb-found {color:#a6cbff!important}
+#wallace-fb-filter,#wallace-fb-panel select {
+  background:#243650!important;color:#fff!important;
+  border:1px solid #546a8b!important;border-radius:7px!important;
+  padding:9px 7px!important;min-width:0!important;font:12px Arial,sans-serif!important;
+}
+#wallace-fb-filter {width:100%!important;box-sizing:border-box!important}
+#wallace-fb-panel .wallace-fb-tools {display:grid!important;grid-template-columns:1fr 1fr 70px!important;gap:5px!important}
+#wallace-fb-panel .wallace-fb-tools select {padding:7px 3px!important}
+#wallace-fb-panel b {font-size:12px!important;color:#d9e8ff!important}
+#wallace-fb-ranking {
+  margin:0!important;padding:0!important;list-style:none!important;
+  overflow-y:auto!important;max-height:236px!important;
+  display:flex!important;flex-direction:column!important;gap:4px!important;
+}
+#wallace-fb-ranking li {
+  display:grid!important;grid-template-columns:29px minmax(0,1fr) 76px!important;
+  align-items:center!important;gap:7px!important;border-radius:7px!important;
+  background:#21324a!important;padding:4px 5px!important;min-height:33px!important;
+}
+#wallace-fb-ranking .wallace-fb-rank-pick {padding:2px 6px!important;min-height:26px!important}
+#wallace-fb-ranking a {
+  color:#e4efff!important;font-size:11px!important;
+  text-decoration:none!important;overflow:hidden!important;
+  text-overflow:ellipsis!important;white-space:nowrap!important;
+}
+#wallace-fb-ranking a:hover {text-decoration:underline!important}
+#wallace-fb-ranking small {color:#b6d5ff!important;font-size:10px!important;text-align:right!important}
+#wallace-fb-ranking-hint,#wallace-fb-status,.wallace-fb-hint {
+  font-size:11px!important;color:#bbcae1!important
+}
+#wallace-fb-panel .wallace-fb-actions {
+  display:grid!important;grid-template-columns:1fr 1fr!important;
+  gap:6px!important;
+}
+#wallace-fb-panel #wallace-fb-send {
+  grid-column:span 2!important;background:#1769ff!important;
+  border-color:#1769ff!important;font-weight:700!important;
+}
+#wallace-fb-status[data-kind=ok] {color:#8cf0b2!important}
+#wallace-fb-status[data-kind=warn] {color:#ffb8ad!important}
+#wallace-fb-panel.wallace-fb-minimized > :not(.wallace-fb-heading):not(#wallace-fb-count) {
+  display:none!important;
+}
+.wallace-fb-choice {
+  position:absolute!important;right:7px!important;top:7px!important;
+  z-index:2147483000!important;border:2px solid #fff!important;
+  border-radius:9px!important;background:#122b4dea!important;
+  box-shadow:0 2px 7px #0008!important;color:#fff!important;
+  padding:7px 9px!important;font:bold 12px Arial,sans-serif!important;
+  cursor:pointer!important;white-space:nowrap!important;line-height:1.2!important;
+}
+.wallace-fb-choice.wallace-fb-picked {background:#137a44ee!important}

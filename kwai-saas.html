@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kwai Downloader Pro - SaaS 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        * { font-family: 'Inter', sans-serif; }
+        .glass { backdrop-filter: blur(20px); background: rgba(255,255,255,0.1); }
+        .dark .glass { background: rgba(0,0,0,0.3); }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 min-h-screen p-6 dark:bg-gray-900">
+    
+    <!-- Header -->
+    <header class="glass rounded-3xl p-6 mb-8 shadow-2xl border border-white/20 max-w-7xl mx-auto">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <div class="w-14 h-14 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-2xl">
+                    <i class="fas fa-video text-2xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-4xl font-bold bg-gradient-to-r from-white to-gray-200 bg-clip-text text-transparent">Kwai Pro</h1>
+                    <p class="text-gray-400 text-lg">Downloader Sem Marca D'Água • 2026</p>
+                </div>
+            </div>
+            <button id="themeToggle" class="p-3 rounded-2xl bg-white/20 hover:bg-white/30 text-white transition-all">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- Stats -->
+        <div class="grid grid-cols-2 gap-6 mb-8">
+            <div class="glass p-6 rounded-2xl border border-white/20">
+                <p class="text-gray-400 text-sm mb-2">Total Downloads</p>
+                <p class="text-4xl font-bold text-white" id="totalDownloads">0</p>
+            </div>
+            <div class="glass p-6 rounded-2xl border border-white/20">
+                <p class="text-gray-400 text-sm mb-2">Sucesso</p>
+                <p class="text-4xl font-bold text-green-400" id="successCount">0</p>
+            </div>
+            <div class="glass p-6 rounded-2xl border border-white/20">
+                <p class="text-gray-400 text-sm mb-2">Falhas</p>
+                <p class="text-4xl font-bold text-red-400" id="failCount">0</p>
+            </div>
+            <div class="glass p-6 rounded-2xl border border-white/20">
+                <p class="text-gray-400 text-sm mb-2">Velocidade</p>
+                <p class="text-3xl font-bold text-blue-400" id="speed">0 MB/s</p>
+            </div>
+        </div>
+
+        <!-- Upload -->
+        <div class="glass p-8 rounded-3xl border border-white/20">
+            <h2 class="text-2xl font-bold text-white mb-6">📤 Upload Links</h2>
+            
+            <!-- File Upload -->
+            <div class="mb-6">
+                <label class="block text-gray-300 mb-3 font-medium">📁 Arquivo .txt</label>
+                <input type="file" id="fileInput" accept=".txt" 
+                       class="w-full p-4 bg-white/20 rounded-2xl border border-white/30 text-white focus:ring-4 focus:ring-indigo-500/50">
+            </div>
+            
+            <!-- Text Area -->
+            <div class="mb-6">
+                <label class="block text-gray-300 mb-3 font-medium">📝 Cole links aqui:</label>
+                <textarea id="linksInput" rows="6" 
+                    placeholder="Cole os links Kwai...&#10;https://k.kwai.com/p/ABC123&#10;Texto qualquer + https://k.kwai.com/p/DEF456"
+                    class="w-full p-4 bg-white/20 rounded-2xl border border-white/30 text-white resize-vertical focus:ring-4 focus:ring-indigo-500/50"></textarea>
+            </div>
+            
+            <!-- Controls -->
+            <div class="flex gap-4">
+                <button id="startBtn" class="flex-1 bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-4 px-6 rounded-2xl font-bold hover:from-indigo-600 hover:to-purple-700 shadow-xl transition-all">
+                    <i class="fas fa-rocket mr-2"></i>🚀 Iniciar Downloads
+                </button>
+                <button id="clearBtn" class="px-6 py-4 bg-white/20 hover:bg-white/30 text-white rounded-2xl transition-all">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress & History -->
+    <div class="glass max-w-7xl mx-auto rounded-3xl p-8 border border-white/20 mt-8">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-2xl font-bold text-white">📊 Progresso & Histórico</h2>
+            <button id="toggleHistory" class="text-indigo-400 hover:text-white">
+                <i class="fas fa-list mr-2"></i>Ver Histórico
+            </button>
+        </div>
+        
+        <!-- Progress Bars -->
+        <div id="progressContainer" class="space-y-4 mb-8">
+            <!-- Progress items aparecerão aqui -->
+        </div>
+        
+        <!-- History -->
+        <div id="historyContainer" class="hidden space-y-3">
+            <div class="flex justify-between text-gray-400">
+                <span>Data</span>
+                <span>Status</span>
+                <span>Arquivo</span>
+            </div>
+            <!-- History rows aqui -->
+        </div>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            localStorage.setItem('darkMode', document.body.classList.contains('dark'));
+        });
+        
+        // Load theme
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark');
+        }
+
+        // Download logic (simplified demo - conecte com seu backend Python)
+        let downloads = [];
+        let totalDownloads = 0, successCount = 0, failCount = 0;
+
+        document.getElementById('startBtn').addEventListener('click', async () => {
+            const linksText = document.getElementById('linksInput').value;
+            const fileInput = document.getElementById('fileInput').files[0];
+            
+            let links = [];
+            
+            if (fileInput) {
+                const text = await fileInput.text();
+                links = text.split('\n').filter(l => l.trim());
+            } else if (linksText) {
+                links = linksText.split('\n').filter(l => l.trim());
+            }
+            
+            if (!links.length) {
+                alert('Adicione links!');
+                return;
+            }
+            
+            // Simula downloads
+            startDownloads(links);
+        });
+
+        function startDownloads(links) {
+            downloads = links.map(link => ({ link, status: 'processando', progress: 0 }));
+            updateStats();
+            renderProgress();
+            
+            links.forEach((link, index) => {
+                setTimeout(() => {
+                    const randomSuccess = Math.random() > 0.2;
+                    downloads[index].status = randomSuccess ? 'sucesso' : 'falha';
+                    downloads[index].progress = 100;
+                    downloads[index].file = `kwai_${Math.random().toString(36).substr(2, 8)}.mp4`;
+                    
+                    if (randomSuccess) successCount++;
+                    else failCount++;
+                    
+                    updateStats();
+                    renderProgress();
+                }, index * 1500);
+            });
+            
+            totalDownloads = links.length;
+        }
+
+        function updateStats() {
+            document.getElementById('totalDownloads').textContent = totalDownloads;
+            document.getElementById('successCount').textContent = successCount;
+            document.getElementById('failCount').textContent = failCount;
+            document.getElementById('speed').textContent = `${Math.round(successCount * 2.5)} MB/s`;
+        }
+
+        function renderProgress() {
+            const container = document.getElementById('progressContainer');
+            container.innerHTML = downloads.map(item => `
+                <div class="glass p-4 rounded-2xl border border-white/20">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-medium text-white truncate">${item.link}</span>
+                        <span class="text-sm ${item.status === 'sucesso' ? 'text-green-400' : item.status === 'falha' ? 'text-red-400' : 'text-yellow-400'}">
+                            ${item.status === 'sucesso' ? '✅' : item.status === 'falha' ? '❌' : '⏳'}
+                        </span>
+                    </div>
+                    <div class="w-full bg-white/20 rounded-full h-3">
+                        <div class="bg-gradient-to-r from-indigo-500 to-purple-600 h-3 rounded-full transition-all" 
+                             style="width: ${item.progress}%"></div>
+                    </div>
+                    ${item.file ? `<div class="text-xs text-gray-400 mt-2">${item.file}</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        // Clear button
+        document.getElementById('clearBtn').addEventListener('click', () => {
+            document.getElementById('linksInput').value = '';
+            document.getElementById('fileInput').value = '';
+            downloads = [];
+            updateStats();
+            document.getElementById('progressContainer').innerHTML = '';
+        });
+    </script>
+</body>
+</html>

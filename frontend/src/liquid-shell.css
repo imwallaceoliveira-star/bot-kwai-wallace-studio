@@ -1,0 +1,60 @@
+/* A navegação usa os mesmos destinos e ações do Studio, com a linguagem Liquid Glass. */
+.app-backdrop {
+  background:
+    radial-gradient(900px 580px at 96% 4%, rgba(152, 181, 255, .30), transparent 66%),
+    radial-gradient(820px 560px at 8% 100%, rgba(255, 177, 222, .23), transparent 63%),
+    #f3f7ff;
+}
+.app-grain { opacity: .16; }
+.sidebar {
+  background: linear-gradient(160deg, rgba(255,255,255,.84), rgba(239,245,255,.69)) !important;
+  border-right: 1px solid rgba(111, 140, 197, .20) !important;
+  backdrop-filter: blur(26px) saturate(1.35);
+}
+.brand { margin-bottom: 13px; }
+.brand-mark {
+  background: linear-gradient(145deg, #4b9dff, #3067e3) !important;
+  color: #fff !important;
+  box-shadow: 0 7px 18px rgba(42, 101, 211, .22) !important;
+}
+.primary-nav { gap: 12px !important; padding-left: 0 !important; }
+.nav-group { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.nav-group-title {
+  padding: 0 10px 4px;
+  color: #8794ac;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .10em;
+}
+.primary-nav .nav-item { min-height: 34px; }
+.primary-nav .nav-item:hover,
+.sidebar-bottom .nav-item:hover { background: rgba(56, 114, 224, .09) !important; color: #204688 !important; }
+.primary-nav .nav-item.active,
+.sidebar-bottom .nav-item.active {
+  background: linear-gradient(110deg, #2e8bff, #3469e7) !important;
+  color: #fff !important;
+  box-shadow: 0 7px 16px rgba(38, 105, 221, .22) !important;
+}
+.primary-nav .nav-item.active::before,
+.sidebar-bottom .nav-item.active::before { display: none !important; }
+.primary-nav .nav-item.active .nav-icon,
+.sidebar-bottom .nav-item.active .nav-icon { color: #fff !important; }
+.primary-nav .nav-item.active .nav-count { background: rgba(255,255,255,.22); color: #fff; }
+.saved { border-color: rgba(111, 140, 197, .16) !important; }
+.local-badge { background: rgba(255,255,255,.60) !important; border-color: rgba(111, 140, 197, .20) !important; }
+.topbar {
+  background: rgba(255,255,255,.69) !important;
+  border-bottom: 1px solid rgba(111, 140, 197, .19) !important;
+  backdrop-filter: blur(24px) saturate(1.4) !important;
+}
+.topbar-search { border-color: rgba(111, 140, 197, .24) !important; background: rgba(255,255,255,.72) !important; }
+.topbar-search:focus-within { border-color: #6c9ff0 !important; box-shadow: 0 0 0 3px rgba(67,135,236,.14) !important; }
+.topbar-restart { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:34px; padding:0 11px; border:1px solid rgba(225,145,28,.28); border-radius:9px; background:rgba(255,249,237,.92); color:#95620c; font-size:11px; font-weight:600; white-space:nowrap; transition:background .16s,border-color .16s,box-shadow .16s; }
+.topbar-restart:hover:not(:disabled) { background:#fff2d4; border-color:rgba(225,145,28,.48); box-shadow:0 2px 8px rgba(157,100,12,.1); }
+.topbar-restart:disabled { opacity:.58; cursor:wait; }
+@media(max-width:760px) { .topbar-restart { width:34px; min-width:34px; padding:0; } .topbar-restart span { display:none; } }
+@media (max-height: 750px) {
+  .primary-nav { gap: 5px !important; }
+  .nav-group-title { padding-bottom: 1px; }
+  .primary-nav .nav-item { min-height: 31px; height: 31px; }
+}
